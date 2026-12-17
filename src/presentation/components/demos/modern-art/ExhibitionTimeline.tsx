@@ -10,7 +10,14 @@ import { getServerSnapshot, getSnapshot, saveMode, subscribe } from './modeStora
 import { HISTORY_EVENTS } from './events';
 import HistoryEventMarker from './HistoryEventMarker';
 import { SERIF } from './ThemeFrame';
-import { buildTimeline, categoryOf, shouldShowImage, sortByYear, type CategoryMode } from './timeline';
+import {
+  buildTimeline,
+  categoryOf,
+  isPublicDomain,
+  shouldShowImage,
+  sortByYear,
+  type CategoryMode,
+} from './timeline';
 
 type Props = {
   /** 由伺服器傳入今天的日期（ISO），讓 SSR 與瀏覽器的公有領域判斷一致。 */
@@ -103,7 +110,15 @@ export default function ExhibitionTimeline({ todayIso }: Props) {
               </h2>
               {group.entries.map((entry) => {
                 if (entry.kind === 'event') {
-                  return <HistoryEventMarker key={entry.event.id} event={entry.event} />;
+                  return (
+                    <HistoryEventMarker
+                      key={entry.event.id}
+                      event={entry.event}
+                      showWorkImages={
+                        entry.event.works !== undefined && isPublicDomain(entry.event.works.artistDied, today)
+                      }
+                    />
+                  );
                 }
                 const { artwork } = entry;
                 const category = byId.get(categoryOf(artwork, mode));

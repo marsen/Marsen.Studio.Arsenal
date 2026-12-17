@@ -1,12 +1,21 @@
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import type { HistoryEvent } from './events';
 import { SERIF } from './ThemeFrame';
 
+export const EVENT_IMAGE_DIR = '/images/exhibitions/modern-art/events';
+
+type Props = {
+  event: HistoryEvent;
+  /** 相關作品的作者已過保護期才顯示圖片，規則跟展品一致 */
+  showWorkImages: boolean;
+};
+
 /**
- * 時間軸上的世界大事：空心圓點加上下兩條細線，不放圖片，
- * 跟作品的說明牌在視覺上明顯分開。
+ * 時間軸上的世界大事：空心圓點加上下兩條細線，跟作品的說明牌在視覺上明顯分開。
+ * 少數事件附上相關作品（例如 1933 年的希特勒水彩），以小圖放在說明下方。
  */
-export default function HistoryEventMarker({ event }: { event: HistoryEvent }) {
+export default function HistoryEventMarker({ event, showWorkImages }: Props) {
   const t = useTranslations('modernArt');
 
   return (
@@ -31,6 +40,46 @@ export default function HistoryEventMarker({ event }: { event: HistoryEvent }) {
         </h3>
         <p className="mb-3 text-sm italic text-[var(--ma-muted)]">{event.titleEn}</p>
         <p className="text-sm leading-7 text-[var(--ma-fg)] opacity-90">{event.impact}</p>
+        {event.works && (
+          <div className="mt-6">
+            <p className="mb-3 text-xs tracking-wide text-[var(--ma-muted)]">{event.works.titleZh}</p>
+            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              {event.works.items.map((work) => (
+                <li key={work.id}>
+                  {showWorkImages && (
+                    <div className="relative mb-2 aspect-[4/3] w-full bg-[var(--ma-wall)]">
+                      <Image
+                        src={`${EVENT_IMAGE_DIR}/${work.file}`}
+                        alt={`${event.works?.artistZh}《${work.titleZh}》`}
+                        fill
+                        sizes="(min-width: 640px) 320px, 100vw"
+                        className="object-contain"
+                      />
+                    </div>
+                  )}
+                  <p className="text-sm" style={SERIF}>
+                    《{work.titleZh}》
+                  </p>
+                  <p className="text-xs italic text-[var(--ma-muted)]">{work.titleEn}</p>
+                  <p className="text-xs text-[var(--ma-muted)]">
+                    {event.works?.artistZh} · {work.year} · {work.medium}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs leading-relaxed text-[var(--ma-muted)]">
+              {event.works.credit} ·{' '}
+              <a
+                href={event.works.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[var(--ma-line)] underline-offset-4 hover:decoration-[var(--ma-fg)]"
+              >
+                {t('originalPage')}
+              </a>
+            </p>
+          </div>
+        )}
       </div>
     </aside>
   );

@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ARTWORKS, MOVEMENTS, THEMES, type Artwork } from './data';
 import { HISTORY_EVENTS, type HistoryEvent } from './events';
@@ -83,6 +85,21 @@ describe('世界大事資料', () => {
     for (const e of HISTORY_EVENTS) {
       expect(e.sortYear).toBeGreaterThanOrEqual(1846);
       expect(e.sortYear).toBeLessThanOrEqual(1970);
+    }
+  });
+
+  it('應該每件附帶作品的圖檔都存在', () => {
+    for (const e of HISTORY_EVENTS) {
+      for (const work of e.works?.items ?? []) {
+        const file = join(process.cwd(), 'public/images/exhibitions/modern-art/events', work.file);
+        expect(existsSync(file), work.file).toBe(true);
+      }
+    }
+  });
+
+  it('應該附帶作品的作者在 2026 年已屬公有領域', () => {
+    for (const e of HISTORY_EVENTS) {
+      if (e.works) expect(isPublicDomain(e.works.artistDied, new Date('2026-12-17'))).toBe(true);
     }
   });
 
