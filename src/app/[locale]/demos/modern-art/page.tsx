@@ -13,6 +13,7 @@ const SOURCES = [
   { key: 'sourceFubon', href: 'https://www.fubonartmuseum.org/DigiGuideTheme' },
   { key: 'sourceToledo', href: 'https://emuseum.toledomuseum.org/' },
   { key: 'sourceToledoPolicy', href: 'https://toledomuseum.org/collection/image-resources' },
+  { key: 'sourceHitler', href: 'https://research.calvin.edu/german-propaganda-archive/hitlerpaintings.htm' },
 ] as const;
 
 const LEGAL = [

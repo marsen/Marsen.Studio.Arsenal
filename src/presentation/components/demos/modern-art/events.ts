@@ -11,6 +11,28 @@ export type HistoryEvent = {
   titleZh: string;
   titleEn: string;
   impact: string;
+  /** 跟事件直接相關的作品（不屬托雷多館藏），例如 1933 年附上的希特勒水彩 */
+  works?: EventWorks;
+};
+
+export type EventWork = {
+  id: string;
+  titleZh: string;
+  titleEn: string;
+  year: string;
+  medium: string;
+  /** public/images/exhibitions/modern-art/events/ 底下的檔名 */
+  file: string;
+};
+
+export type EventWorks = {
+  titleZh: string;
+  artistZh: string;
+  /** 藝術家逝世年，用來確認圖片已屬公有領域 */
+  artistDied: number;
+  items: EventWork[];
+  credit: string;
+  sourceUrl: string;
 };
 
 export const HISTORY_EVENTS: HistoryEvent[] = [
@@ -66,7 +88,32 @@ export const HISTORY_EVENTS: HistoryEvent[] = [
     titleZh: '納粹在德國上台',
     titleEn: 'Nazi Seizure of Power',
     impact:
-      '包浩斯被迫關閉，現代藝術被打成「墮落藝術」。克利、貝克曼被學院解聘，亞伯斯當年就到美國黑山學院任教，莫荷利–納吉 1934 年出走、1937 年落腳芝加哥，費寧格也在 1937 年離開德國。這批流亡者把歐洲前衛的方法帶進了美國的藝術學校。',
+      '包浩斯被迫關閉，現代藝術被打成「墮落藝術」。克利、貝克曼被學院解聘，亞伯斯當年就到美國黑山學院任教，莫荷利–納吉 1934 年出走、1937 年落腳芝加哥，費寧格也在 1937 年離開德國。這批流亡者把歐洲前衛的方法帶進了美國的藝術學校。諷刺的是，希特勒年輕時也想當畫家，1907、1908 年兩度報考維也納美術學院都落榜，之後靠賣建築風景水彩維生；他的畫停在十九世紀的寫實風格，掌權後卻把現代藝術打成「墮落藝術」，1937 年還在慕尼黑辦展公開羞辱。',
+    works: {
+      titleZh: '希特勒自己的畫',
+      artistZh: '阿道夫・希特勒',
+      artistDied: 1945,
+      items: [
+        {
+          id: 'hitler-alter-hof',
+          titleZh: '慕尼黑舊王宮庭院',
+          titleEn: 'The Courtyard of the Old Residency in Munich',
+          year: '1914',
+          medium: '水彩',
+          file: 'hitler-alter-hof-1914.jpg',
+        },
+        {
+          id: 'hitler-messines',
+          titleZh: '梅西訥修道院廢墟',
+          titleEn: 'Ruins of a Cloister in Messines',
+          year: '1914',
+          medium: '水彩',
+          file: 'hitler-messines-1914.jpg',
+        },
+      ],
+      credit: '翻拍自 1935–36 年納粹官方出版的畫冊，經 Calvin University German Propaganda Archive',
+      sourceUrl: 'https://research.calvin.edu/german-propaganda-archive/hitlerpaintings.htm',
+    },
   },
   {
     id: 'world-war-2',
