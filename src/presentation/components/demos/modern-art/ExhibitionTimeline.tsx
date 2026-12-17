@@ -4,19 +4,21 @@ import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import ArtworkCard, { IMAGE_DIR } from './ArtworkCard';
-import { CATEGORY_BAR_ID, CategoryBar, CategoryRail } from './CategoryRail';
+import { CategoryBar, CategoryRail } from './CategoryRail';
 import { ARTWORKS, MOVEMENTS, THEMES, type Artwork, type Category } from './data';
 import { getServerSnapshot, getSnapshot, saveMode, subscribe } from './modeStorage';
+import { HISTORY_EVENTS } from './events';
+import HistoryEventMarker from './HistoryEventMarker';
 import { SERIF } from './ThemeFrame';
-import { categoryOf, groupByDecade, shouldShowImage, type CategoryMode } from './timeline';
+import { buildTimeline, categoryOf, shouldShowImage, sortByYear, type CategoryMode } from './timeline';
 
 type Props = {
   /** 由伺服器傳入今天的日期（ISO），讓 SSR 與瀏覽器的公有領域判斷一致。 */
   todayIso: string;
 };
 
-const DECADES = groupByDecade(ARTWORKS);
-const ORDERED = DECADES.flatMap((group) => group.items);
+const DECADES = buildTimeline(ARTWORKS, HISTORY_EVENTS);
+const ORDERED = sortByYear(ARTWORKS);
 
 export default function ExhibitionTimeline({ todayIso }: Props) {
   const t = useTranslations('modernArt');
@@ -55,15 +57,6 @@ export default function ExhibitionTimeline({ todayIso }: Props) {
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
-
-  // 手機標籤列：把亮起的分類捲進可視範圍（只動 DOM，不 setState）
-  useEffect(() => {
-    const bar = document.getElementById(CATEGORY_BAR_ID);
-    const active = bar?.querySelector<HTMLElement>('[data-active="true"]');
-    if (bar && active && bar.offsetParent !== null) {
-      bar.scrollTo({ left: active.offsetLeft - 120, behavior: 'smooth' });
-    }
-  }, [activeCategoryId, mode]);
 
   /** 跳到該分類在目前位置之後的下一件作品；後面沒有就回到第一件。 */
   const jumpTo = useCallback(
@@ -108,7 +101,11 @@ export default function ExhibitionTimeline({ todayIso }: Props) {
               >
                 {t('decade', { decade: group.decade })}
               </h2>
-              {group.items.map((artwork) => {
+              {group.entries.map((entry) => {
+                if (entry.kind === 'event') {
+                  return <HistoryEventMarker key={entry.event.id} event={entry.event} />;
+                }
+                const { artwork } = entry;
                 const category = byId.get(categoryOf(artwork, mode));
                 if (!category) return null;
                 return (

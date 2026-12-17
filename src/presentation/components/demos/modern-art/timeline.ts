@@ -1,28 +1,47 @@
 import type { Artwork, MovementId, ThemeId } from './data';
+import type { HistoryEvent } from './events';
 
 /** 著作財產權保護期：作者逝世後 70 年，算到該年年底（美、歐標準；台灣為 50 年，取較嚴者）。 */
 export const PROTECTION_YEARS = 70;
 
 export type CategoryMode = 'theme' | 'movement';
 
-export type DecadeGroup = {
-  decade: number;
-  items: Artwork[];
-};
-
 /** 依完成年代排序；同年代再依內部編號，確保順序穩定。 */
 export function sortByYear(items: readonly Artwork[]): Artwork[] {
   return [...items].sort((a, b) => a.sortYear - b.sortYear || a.id - b.id);
 }
 
-/** 依年代（1840、1850…）分組，輸入不必先排序。 */
-export function groupByDecade(items: readonly Artwork[]): DecadeGroup[] {
-  const groups: DecadeGroup[] = [];
-  for (const item of sortByYear(items)) {
-    const decade = Math.floor(item.sortYear / 10) * 10;
+/** 時間軸上的一格：一件作品，或一件世界大事。 */
+export type TimelineEntry =
+  | { kind: 'artwork'; sortYear: number; artwork: Artwork }
+  | { kind: 'event'; sortYear: number; event: HistoryEvent };
+
+export type DecadeEntries = {
+  decade: number;
+  entries: TimelineEntry[];
+};
+
+/**
+ * 把作品和世界大事排進同一條時間軸，依年代分組。
+ * 同一年時事件排在作品前面，讓人先看到背景再看作品。
+ */
+export function buildTimeline(
+  artworks: readonly Artwork[],
+  events: readonly HistoryEvent[],
+): DecadeEntries[] {
+  const entries: TimelineEntry[] = [
+    ...events.map((event) => ({ kind: 'event' as const, sortYear: event.sortYear, event })),
+    ...sortByYear(artworks).map((artwork) => ({ kind: 'artwork' as const, sortYear: artwork.sortYear, artwork })),
+  ];
+  // sort 是穩定排序：同年時保留「事件在前、作品依 id」的順序
+  entries.sort((a, b) => a.sortYear - b.sortYear);
+
+  const groups: DecadeEntries[] = [];
+  for (const entry of entries) {
+    const decade = Math.floor(entry.sortYear / 10) * 10;
     const last = groups.at(-1);
-    if (last && last.decade === decade) last.items.push(item);
-    else groups.push({ decade, items: [item] });
+    if (last && last.decade === decade) last.entries.push(entry);
+    else groups.push({ decade, entries: [entry] });
   }
   return groups;
 }

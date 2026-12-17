@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ARTWORKS, MOVEMENTS, THEMES, type Artwork } from './data';
-import { groupByDecade, isPublicDomain, shouldShowImage, sortByYear } from './timeline';
+import { HISTORY_EVENTS, type HistoryEvent } from './events';
+import { buildTimeline, isPublicDomain, shouldShowImage, sortByYear } from './timeline';
 
 function artwork(overrides: Partial<Artwork>): Artwork {
   return {
@@ -39,15 +40,55 @@ describe('sortByYear', () => {
   });
 });
 
-describe('groupByDecade', () => {
-  it('應該把作品分到所屬年代，並依年代排序', () => {
-    const groups = groupByDecade([
-      artwork({ id: 1, sortYear: 1911 }),
-      artwork({ id: 2, sortYear: 1846 }),
-      artwork({ id: 3, sortYear: 1919 }),
-    ]);
-    expect(groups.map((g) => g.decade)).toEqual([1840, 1910]);
-    expect(groups[1].items.map((a) => a.id)).toEqual([1, 3]);
+function historyEvent(overrides: Partial<HistoryEvent>): HistoryEvent {
+  return {
+    id: 'event',
+    yearLabel: '1900',
+    sortYear: 1900,
+    titleZh: '事件',
+    titleEn: 'Event',
+    impact: '影響',
+    ...overrides,
+  };
+}
+
+describe('buildTimeline', () => {
+  it('應該把事件排進所屬年代，並和作品依年份交錯', () => {
+    const groups = buildTimeline(
+      [artwork({ id: 1, sortYear: 1912 }), artwork({ id: 2, sortYear: 1919 })],
+      [historyEvent({ id: 'ww1', sortYear: 1914 })],
+    );
+    expect(groups).toHaveLength(1);
+    expect(groups[0].entries.map((e) => (e.kind === 'event' ? e.event.id : e.artwork.id))).toEqual([1, 'ww1', 2]);
+  });
+
+  it('應該在同一年時把事件排在作品前面', () => {
+    const [group] = buildTimeline([artwork({ id: 1, sortYear: 1929 })], [historyEvent({ sortYear: 1929 })]);
+    expect(group.entries.map((e) => e.kind)).toEqual(['event', 'artwork']);
+  });
+
+  it('應該讓只有事件的年代也成為一組', () => {
+    const groups = buildTimeline([artwork({ sortYear: 1912 })], [historyEvent({ sortYear: 1933 })]);
+    expect(groups.map((g) => g.decade)).toEqual([1910, 1930]);
+  });
+});
+
+describe('世界大事資料', () => {
+  it('應該 id 不重複', () => {
+    const ids = HISTORY_EVENTS.map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('應該都落在展覽涵蓋的 1846–1970 年之間', () => {
+    for (const e of HISTORY_EVENTS) {
+      expect(e.sortYear).toBeGreaterThanOrEqual(1846);
+      expect(e.sortYear).toBeLessThanOrEqual(1970);
+    }
+  });
+
+  it('應該依年份由早到晚排列，方便維護', () => {
+    const years = HISTORY_EVENTS.map((e) => e.sortYear);
+    expect(years).toEqual([...years].sort((a, b) => a - b));
   });
 });
 
