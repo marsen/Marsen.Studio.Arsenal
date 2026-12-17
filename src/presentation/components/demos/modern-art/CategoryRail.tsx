@@ -13,8 +13,6 @@ type Props = {
   onJump: (categoryId: string) => void;
 };
 
-export const CATEGORY_BAR_ID = 'modern-art-category-bar';
-
 /** 兩個選項的文字切換，選中的加底線，不用膠囊按鈕。 */
 function TextSwitch<T extends string>({
   label,
@@ -113,37 +111,29 @@ export function CategoryRail({ categories, activeId, mode, onModeChange, onJump 
   );
 }
 
-/** 手機與平板：頂部橫向列，切換在最左，目前分類以底線標示。 */
-export function CategoryBar({ categories, activeId, mode, onModeChange, onJump }: Props) {
+/** 手機與平板：頂部列，左邊是切換，右邊只顯示目前這件作品所屬的主題／運動。 */
+export function CategoryBar({ categories, activeId, mode, onModeChange }: Omit<Props, 'onJump'>) {
   const t = useTranslations('modernArt');
+  const active = categories.find((category) => category.id === activeId);
 
   return (
     <nav
-      id={CATEGORY_BAR_ID}
       aria-label={t('railLabel')}
-      className="sticky top-8 z-40 flex items-center gap-4 overflow-x-auto border-b border-[var(--ma-line)] bg-[var(--ma-bg)] px-6 py-1 lg:hidden"
+      className="sticky top-8 z-40 flex items-center gap-3 border-b border-[var(--ma-line)] bg-[var(--ma-bg)] px-6 py-1 lg:hidden"
     >
-      {/* 往左推進 nav 的 padding 區，讓捲動中的分類不會從切換列左側露出來 */}
-      <div className="sticky -left-6 z-10 -ml-6 flex shrink-0 gap-3 border-r border-[var(--ma-line)] bg-[var(--ma-bg)] pl-6 pr-3">
+      <div className="flex shrink-0 border-r border-[var(--ma-line)] pr-3">
         <Switches mode={mode} onModeChange={onModeChange} />
       </div>
-      {categories.map((category) => {
-        const active = category.id === activeId;
-        return (
-          <button
-            key={category.id}
-            type="button"
-            data-active={active}
-            onClick={() => onJump(category.id)}
-            className={`min-h-9 shrink-0 whitespace-nowrap border-b text-sm transition-colors ${
-              active ? 'text-[var(--ma-fg)]' : 'border-transparent text-[var(--ma-muted)]'
-            }`}
-            style={{ ...SERIF, borderBottomColor: active ? category.color : 'transparent' }}
-          >
-            {category.nameZh}
-          </button>
-        );
-      })}
+      {active && (
+        <p
+          aria-live="polite"
+          className="flex min-w-0 items-center gap-2 text-sm text-[var(--ma-fg)]"
+          style={SERIF}
+        >
+          <span aria-hidden className="h-px w-4 shrink-0" style={{ background: active.color }} />
+          <span className="truncate">{active.nameZh}</span>
+        </p>
+      )}
     </nav>
   );
 }
