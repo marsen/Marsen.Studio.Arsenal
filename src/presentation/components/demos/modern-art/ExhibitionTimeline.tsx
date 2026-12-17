@@ -7,16 +7,18 @@ import ArtworkCard, { IMAGE_DIR } from './ArtworkCard';
 import { CategoryBar, CategoryRail } from './CategoryRail';
 import { ARTWORKS, MOVEMENTS, THEMES, type Artwork, type Category } from './data';
 import { getServerSnapshot, getSnapshot, saveMode, subscribe } from './modeStorage';
+import { HISTORY_EVENTS } from './events';
+import HistoryEventMarker from './HistoryEventMarker';
 import { SERIF } from './ThemeFrame';
-import { categoryOf, groupByDecade, shouldShowImage, type CategoryMode } from './timeline';
+import { buildTimeline, categoryOf, shouldShowImage, sortByYear, type CategoryMode } from './timeline';
 
 type Props = {
   /** 由伺服器傳入今天的日期（ISO），讓 SSR 與瀏覽器的公有領域判斷一致。 */
   todayIso: string;
 };
 
-const DECADES = groupByDecade(ARTWORKS);
-const ORDERED = DECADES.flatMap((group) => group.items);
+const DECADES = buildTimeline(ARTWORKS, HISTORY_EVENTS);
+const ORDERED = sortByYear(ARTWORKS);
 
 export default function ExhibitionTimeline({ todayIso }: Props) {
   const t = useTranslations('modernArt');
@@ -99,7 +101,11 @@ export default function ExhibitionTimeline({ todayIso }: Props) {
               >
                 {t('decade', { decade: group.decade })}
               </h2>
-              {group.items.map((artwork) => {
+              {group.entries.map((entry) => {
+                if (entry.kind === 'event') {
+                  return <HistoryEventMarker key={entry.event.id} event={entry.event} />;
+                }
+                const { artwork } = entry;
                 const category = byId.get(categoryOf(artwork, mode));
                 if (!category) return null;
                 return (

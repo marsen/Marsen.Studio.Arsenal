@@ -217,6 +217,7 @@
     "railHintTheme": "This work belongs to (curatorial themes)",
     "railHintMovement": "This work belongs to (art movements)",
     "decade": "{decade}s",
+    "eventLabel": "World event",
     "approximate": "approx.",
     "zoom": "Enlarge {title}",
     "close": "Close",
