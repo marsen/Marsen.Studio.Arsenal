@@ -38,6 +38,7 @@ export default async function ModernArtExhibitionPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'modernArt' });
   const linkClass = 'underline underline-offset-2 hover:text-[var(--ma-fg)]';
+  const sectionTitleClass = 'mb-1.5 text-[11px] font-medium tracking-wider text-[var(--ma-fg)]/75';
 
   return (
     <ThemeFrame>
@@ -61,43 +62,60 @@ export default async function ModernArtExhibitionPage({ params }: Props) {
       </div>
 
       <footer className="border-t border-[var(--ma-line)]">
-        <div className="mx-auto max-w-3xl px-6 py-16 text-[13px] leading-relaxed text-[var(--ma-muted)]">
-          <h2 className="mb-4 text-lg text-[var(--ma-fg)]" style={SERIF}>
-            {t('sourcesTitle')}
-          </h2>
-          <ul className="mb-4 space-y-1.5">
-            {SOURCES.map((s) => (
-              <li key={s.key}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  {t(s.key)}
-                </a>
-              </li>
-            ))}
-            <li>{t('sourceDeaths')}</li>
-          </ul>
-          <p className="mb-2">{t('disclaimer')}</p>
-          <p className="mb-10">{t('movementNote')}</p>
+        <div className="mx-auto max-w-6xl px-6 py-5">
+          <details className="group text-[11px] leading-relaxed text-[var(--ma-muted)]">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm select-none opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ma-muted)] group-open:opacity-90 [&::-webkit-details-marker]:hidden">
+              <span
+                aria-hidden
+                className="inline-flex size-3.5 items-center justify-center rounded-full border border-current text-[9px] leading-none"
+              >
+                i
+              </span>
+              <span>{t('colophonSummary')}</span>
+              <span aria-hidden className="inline-block text-[10px] transition-transform duration-200 group-open:rotate-180">
+                ▾
+              </span>
+            </summary>
 
-          <h2 className="mb-4 text-lg text-[var(--ma-fg)]" style={SERIF}>
-            {t('legalTitle')}
-          </h2>
-          <ul className="mb-4 space-y-1.5">
-            {LEGAL.map((l) => (
-              <li key={l.key}>
-                {t(l.key)}
-                {l.href && (
-                  <>
-                    {' '}
-                    <a href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      {t('legalLink')}
-                    </a>
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p className="mb-2">{t('legalPolicy')}</p>
-          <p>{t('legalNotAdvice')}</p>
+            <div className="mt-4 max-w-3xl space-y-5 border-l border-[var(--ma-line)] pl-4 text-xs leading-relaxed text-[var(--ma-muted)]">
+              <section>
+                <h2 className={sectionTitleClass}>{t('sourcesTitle')}</h2>
+                <ul className="mb-2.5 space-y-1">
+                  {SOURCES.map((s) => (
+                    <li key={s.key}>
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                        {t(s.key)}
+                      </a>
+                    </li>
+                  ))}
+                  <li>{t('sourceDeaths')}</li>
+                </ul>
+                <p className="mb-1.5">{t('disclaimer')}</p>
+                <p>{t('movementNote')}</p>
+              </section>
+
+              <section>
+                <h2 className={sectionTitleClass}>{t('legalTitle')}</h2>
+                <ul className="mb-2.5 space-y-1">
+                  {LEGAL.map((l) => (
+                    <li key={l.key}>
+                      {t(l.key)}
+                      {l.href && (
+                        <>
+                          {' '}
+                          <a href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                            {t('legalLink')}
+                          </a>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mb-1.5">{t('legalPolicy')}</p>
+                <p>{t('legalNotAdvice')}</p>
+              </section>
+            </div>
+          </details>
         </div>
       </footer>
     </ThemeFrame>
