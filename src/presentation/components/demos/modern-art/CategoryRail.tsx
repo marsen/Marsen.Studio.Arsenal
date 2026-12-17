@@ -1,11 +1,9 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Category } from './data';
 import type { CategoryMode } from './timeline';
 import { SERIF } from './ThemeFrame';
-import { getServerSnapshot, getSnapshot, saveTone, subscribe, type Tone } from './toneStorage';
 
 type Props = {
   categories: Category<string>[];
@@ -54,29 +52,17 @@ function TextSwitch<T extends string>({
 
 function Switches({ mode, onModeChange }: Pick<Props, 'mode' | 'onModeChange'>) {
   const t = useTranslations('modernArt');
-  const tone = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   return (
-    <>
-      <TextSwitch<CategoryMode>
-        label={t('modeLabel')}
-        value={mode}
-        options={[
-          { id: 'theme', label: t('modeTheme') },
-          { id: 'movement', label: t('modeMovement') },
-        ]}
-        onChange={onModeChange}
-      />
-      <TextSwitch<Tone>
-        label={t('toneLabel')}
-        value={tone}
-        options={[
-          { id: 'dark', label: t('toneDark') },
-          { id: 'light', label: t('toneLight') },
-        ]}
-        onChange={saveTone}
-      />
-    </>
+    <TextSwitch<CategoryMode>
+      label={t('modeLabel')}
+      value={mode}
+      options={[
+        { id: 'theme', label: t('modeTheme') },
+        { id: 'movement', label: t('modeMovement') },
+      ]}
+      onChange={onModeChange}
+    />
   );
 }
 
@@ -89,7 +75,7 @@ export function CategoryRail({ categories, activeId, mode, onModeChange, onJump 
       aria-label={t('railLabel')}
       className="sticky top-12 hidden max-h-[calc(100vh-4rem)] self-start overflow-y-auto py-12 lg:block"
     >
-      <div className="mb-6 flex flex-col gap-1 border-b border-[var(--ma-line)] pb-4">
+      <div className="mb-6 border-b border-[var(--ma-line)] pb-4">
         <Switches mode={mode} onModeChange={onModeChange} />
       </div>
       <ol>

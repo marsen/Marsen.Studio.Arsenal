@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, usePathname } from '@/i18n/navigation';
 import BrandMark from './BrandMark';
 import LanguageSwitcher from './LanguageSwitcher';
+import ToneToggle from '../demos/modern-art/ToneToggle';
+
+/** 有暗／亮切換的頁面（目前只有展覽館；網站其他頁面沒有暗色版） */
+const TONE_PATHS = new Set(['/demos/modern-art']);
 
 export default function NavBar() {
   const pathname = usePathname();
@@ -33,7 +37,10 @@ export default function NavBar() {
         <Link href="/" aria-label="Marsen">
           <BrandMark />
         </Link>
-        <LanguageSwitcher />
+        <div className="flex items-center gap-3">
+          {TONE_PATHS.has(pathname) && <ToneToggle />}
+          <LanguageSwitcher />
+        </div>
       </nav>
     </header>
   );

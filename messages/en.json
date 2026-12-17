@@ -244,8 +244,7 @@
     "legalLink": "(source)",
     "legalPolicy": "This page uses the stricter rule — 70 years after death, to the end of that year — which satisfies both Taiwan (50) and the US/EU (70). Only public-domain works are shown; protected works link to the museum's record instead.",
     "legalNotAdvice": "This is a summary, not legal advice.",
-    "toneLabel": "Tone",
-    "toneDark": "Dark",
-    "toneLight": "Light"
+    "toneToDark": "Switch to dark",
+    "toneToLight": "Switch to light"
   }
 }
