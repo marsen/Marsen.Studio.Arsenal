@@ -95,8 +95,8 @@ export default async function DemosPage({ params }: Props) {
                   {project.url ? (
                     <a
                       href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      // 站內頁面（例如 /zh/demos/modern-art）在同一分頁開啟，外部網站才開新分頁
+                      {...(project.url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                       className="inline-flex self-start items-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
                     >
                       {t('visit')}

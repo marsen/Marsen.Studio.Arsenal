@@ -6,6 +6,7 @@ const ROUTES = [
   { path: '', priority: 1, changeFrequency: 'monthly' as const },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' as const },
   { path: '/demos', priority: 0.8, changeFrequency: 'monthly' as const },
+  { path: '/demos/modern-art', priority: 0.6, changeFrequency: 'yearly' as const },
   { path: '/tools', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/tools/background-removal', priority: 0.5, changeFrequency: 'yearly' as const },
   { path: '/tools/heic-to-jpg', priority: 0.5, changeFrequency: 'yearly' as const },
