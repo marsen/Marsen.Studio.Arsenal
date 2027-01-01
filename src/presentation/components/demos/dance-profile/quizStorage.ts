@@ -1,7 +1,6 @@
 import { INITIAL_STATE, parseState, type QuizState } from './quizState';
 
-/** 題目換掉時要換版本，舊題目的答案才不會套到新題目上。 */
-const STORAGE_KEY = 'arsenal.dance-profile.v3';
+const STORAGE_KEY = 'arsenal.dance-profile.v4';
 
 const listeners = new Set<() => void>();
 let snapshot: QuizState = INITIAL_STATE;

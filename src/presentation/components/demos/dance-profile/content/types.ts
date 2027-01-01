@@ -33,7 +33,7 @@ export type AxisText = {
 };
 
 export type DanceProfileContent = {
-  /** 依題號排列。 */
+  /** 依題號 1–20 排列。 */
   questions: QuestionText[];
   archetypes: Record<ArchetypeId, ArchetypeText>;
   axes: Record<Axis, AxisText>;

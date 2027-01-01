@@ -8,9 +8,14 @@ import RankingList from './RankingList';
 import { isAnswered } from './scoring';
 import { OPTION_IDS, type Picks } from './types';
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './ui';
-import { QUESTION_WEIGHTS } from './weights';
+import { DIFFICULTY_QUESTION_IDS, QUESTION_WEIGHTS } from './weights';
 
 const HINTS = { ranking: 'hintRanking', single: 'hintSingle', multiple: 'hintMultiple' } as const;
+const DIFFICULTY_HINTS = {
+  ranking: 'hintRankingDifficulty',
+  single: 'hintSingleDifficulty',
+  multiple: 'hintMultipleDifficulty',
+} as const;
 
 type Props = { state: QuizState; onChange: (state: QuizState) => void };
 
@@ -21,6 +26,7 @@ export default function QuestionStep({ state, onChange }: Props) {
   const { index, mode, answers } = state;
   const { id } = QUESTION_WEIGHTS[index];
   const text = CONTENT[locale].questions[index];
+  const asksDifficulty = DIFFICULTY_QUESTION_IDS.includes(id);
   const picks = answers[id] ?? {};
   const isLast = index === QUESTION_COUNT - 1;
   const progress = t('progress', { current: index + 1, total: QUESTION_COUNT });
@@ -72,8 +78,8 @@ export default function QuestionStep({ state, onChange }: Props) {
       >
         {text.prompt}
       </h1>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        {t(HINTS[mode])}
+      <p className={`mt-3 text-sm leading-relaxed ${asksDifficulty ? 'font-medium text-accent' : 'text-muted-foreground'}`}>
+        {t((asksDifficulty ? DIFFICULTY_HINTS : HINTS)[mode])}
       </p>
 
       <div className="mt-6">

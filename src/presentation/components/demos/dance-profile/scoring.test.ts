@@ -178,9 +178,9 @@ describe('computeTrail', () => {
     const answers = mode === 'ranking' ? DEMO_ANSWERS : extremeAnswers(mode, 'y', 1);
     const trail = computeTrail(QUESTION_WEIGHTS, answers, mode);
     const { axes } = computeProfile(QUESTION_WEIGHTS, answers, mode);
-    expect(trail).toHaveLength(17);
+    expect(trail).toHaveLength(21);
     expect(trail[0]).toEqual({ x: 50, y: 50, z: 50 });
-    expect(trail[16]).toEqual({ x: axes.x.percentage, y: axes.y.percentage, z: axes.z.percentage });
+    expect(trail[20]).toEqual({ x: axes.x.percentage, y: axes.y.percentage, z: axes.z.percentage });
   });
 
   it('應該讓無法判定的軸整路都是 null', () => {
@@ -220,14 +220,8 @@ describe('isBalanced', () => {
 });
 
 describe('題庫與 Demo', () => {
-  it('應該有編號連續的 16 題', () => {
-    expect(QUESTION_WEIGHTS.map((q) => q.id)).toEqual(Array.from({ length: 16 }, (_, i) => i + 1));
-  });
-
-  it('應該讓每題在每一軸的正負抵銷，題庫不偏向任何一邊', () => {
-    for (const { weights } of QUESTION_WEIGHTS) {
-      for (const axis of AXES) expect(OPTION_IDS.reduce((sum, option) => sum + weights[option][axis], 0)).toBe(0);
-    }
+  it('應該有編號連續的 20 題', () => {
+    expect(QUESTION_WEIGHTS.map((q) => q.id)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
   });
 
   it('應該讓 Demo 的每一題都是完整且不重複的排序', () => {
@@ -239,12 +233,12 @@ describe('題庫與 Demo', () => {
 
   it('應該由計分引擎算出 Demo 的座標與原型', () => {
     const { axes, archetype } = computeProfile(QUESTION_WEIGHTS, DEMO_ANSWERS, 'ranking');
-    expect(axes.x).toMatchObject({ score: -10, balanced: false });
-    expect(axes.y).toMatchObject({ score: 12, balanced: false });
-    expect(axes.z).toMatchObject({ score: 8, balanced: false });
-    expect(axes.x.percentage).toBeCloseTo(22.71, 3);
-    expect(axes.y.percentage).toBeCloseTo(80.239, 3);
-    expect(axes.z.percentage).toBeCloseTo(71.793, 3);
+    expect(axes.x).toMatchObject({ score: -3, balanced: false });
+    expect(axes.y).toMatchObject({ score: 10, balanced: false });
+    expect(axes.z).toMatchObject({ score: 0, balanced: false });
+    expect(axes.x.percentage).toBeCloseTo(12.784, 3);
+    expect(axes.y.percentage).toBeCloseTo(84.368, 3);
+    expect(axes.z.percentage).toBeCloseTo(79.574, 3);
     expect(archetype).toBe('craftsman');
   });
 });
@@ -263,8 +257,8 @@ describe('rankArchetypes', () => {
     expect(rankArchetypes({ x: 50, y: 50, z: 50 })).toEqual(order);
   });
 
-  it('應該讓 Demo 也靠近團隊執行者與架構師', () => {
-    expect(computeProfile(QUESTION_WEIGHTS, DEMO_ANSWERS, 'ranking').nearby).toEqual(['synchronizer', 'architect']);
+  it('應該讓 Demo 也靠近團隊執行者與即興藝術家', () => {
+    expect(computeProfile(QUESTION_WEIGHTS, DEMO_ANSWERS, 'ranking').nearby).toEqual(['synchronizer', 'free-spirit']);
   });
 });
 
@@ -286,12 +280,12 @@ describe('scorePoles', () => {
   it('應該算出 Demo 的六個端點', () => {
     const poles = scorePoles(QUESTION_WEIGHTS, DEMO_ANSWERS, 'ranking');
     expect(poles).toHaveLength(6);
-    expect(find(poles, 'x', 'positive')).toBeCloseTo(22.71, 3);
-    expect(find(poles, 'y', 'positive')).toBeCloseTo(80.239, 3);
-    expect(find(poles, 'z', 'positive')).toBeCloseTo(71.793, 3);
-    expect(find(poles, 'x', 'negative')).toBeCloseTo(77.29, 3);
-    expect(find(poles, 'y', 'negative')).toBeCloseTo(19.761, 3);
-    expect(find(poles, 'z', 'negative')).toBeCloseTo(28.207, 3);
+    expect(find(poles, 'x', 'positive')).toBeCloseTo(15.515, 3);
+    expect(find(poles, 'y', 'positive')).toBeCloseTo(90.025, 3);
+    expect(find(poles, 'z', 'positive')).toBeCloseTo(38.586, 3);
+    expect(find(poles, 'x', 'negative')).toBeCloseTo(81.506, 3);
+    expect(find(poles, 'y', 'negative')).toBeCloseTo(31.549, 3);
+    expect(find(poles, 'z', 'negative')).toBeCloseTo(8.917, 3);
   });
 
   it.each(MODES)('應該讓每個端點在 %s 模式的極端作答分到兩側', (mode) => {

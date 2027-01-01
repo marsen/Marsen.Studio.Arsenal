@@ -34,7 +34,7 @@ describe('parseState', () => {
     const state = parseState(
       JSON.stringify({ phase: 'result', mode: 'ranking', index: 99, answers: { 1: { A: 5 }, 2: { B: 1, C: 1 }, 3: ['A'] }, demo: false }),
     );
-    expect(state).toMatchObject({ phase: 'quiz', index: 15, answers: { 2: { B: 1, C: 1 } } });
+    expect(state).toMatchObject({ phase: 'quiz', index: 19, answers: { 2: { B: 1, C: 1 } } });
     expect(Object.keys(state.answers)).toEqual(['2']);
   });
 });

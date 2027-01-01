@@ -253,13 +253,13 @@
   "danceProfile": {
     "meta": {
       "title": "舞蹈學習人格測驗：8 種舞者原型 | Marsen",
-      "description": "16 題，從三個維度看看你學舞的方式，找出這次你最接近 8 種舞者原型中的哪一種。"
+      "description": "20 題，從三個維度看看你學舞的方式，找出這次你最接近 8 種舞者原型中的哪一種。"
     },
     "title": "舞蹈學習人格測驗",
     "subtitle": "三個維度，八種舞者",
-    "intro": "學一個新動作時，你靠感覺還是靠理解？照步驟還是邊玩邊試？一個人練還是和大家一起？回答 16 題，找出最接近你的舞者原型。",
+    "intro": "學一個新動作時，你靠感覺還是靠理解？照步驟還是邊玩邊試？一個人練還是和大家一起？回答 20 題，找出最接近你的舞者原型。",
     "disclaimer": "結果描述的是學習偏好，不代表舞蹈能力，偏好也會隨時間改變。",
-    "credit": "題目、計分、原型與徽章由 Marsen Studio 製作。",
+    "credit": "題目由舞蹈營隊老師設計；計分、原型與徽章由 Marsen Studio 製作。",
     "modeTitle": "選擇作答方式",
     "modeRanking": "排序模式",
     "modeRankingDesc": "替像你的選項排 1–4，可以同順位，也可以不選。結果最細緻。",
@@ -282,6 +282,9 @@
     "hintRanking": "1 最像你，4 只有一點像，完全不像就不選。可以同順位，再點一次就取消。",
     "hintSingle": "選一個最像你的。",
     "hintMultiple": "像你的都可以選，至少一個。",
+    "hintRankingDifficulty": "這題問的是困難：1 是最困擾你的，4 只有一點，不困擾就不選。可以同順位，再點一次就取消。",
+    "hintSingleDifficulty": "這題問的是困難：選一個最困擾你的。",
+    "hintMultipleDifficulty": "這題問的是困難：會困擾你的都可以選，至少一個。",
     "rankLabel": "第 {rank} 順位",
     "clearRanking": "清除這題的排序",
     "previous": "上一題",
@@ -316,7 +319,7 @@
     "blendTitle": "你的混合風格",
     "blend": "這次你常{habitA}，也常{habitB}。其他方式你也用得到。",
     "blendOpposite": "{nameA}和{nameB}你都常用：有時{habitA}，有時{habitB}，看當下需要切換。",
-    "blendNote": "從六種學習習慣裡，挑出你這次最明顯的兩種。",
+    "blendNote": "光譜看的是每條線上你偏哪一邊；這裡把六種方式分開看，挑出兩種，所以兩者看起來可能不一樣。",
     "adviceTitle": "你的練舞計畫",
     "adviceIntro": "依你的實際分數產生，從偏好最明顯的維度開始。",
     "splitX": "學新動作的前 10 分鐘：{negative} 分鐘先動，{positive} 分鐘弄懂原理。",
